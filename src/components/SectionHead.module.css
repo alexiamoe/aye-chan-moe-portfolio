@@ -1,0 +1,39 @@
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 32px 64px;
+  align-items: end;
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+
+.stack {
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 20px;
+}
+
+.stack .copy {
+  font-size: clamp(17px, 1.5vw, 20px);
+  max-width: 56ch;
+}
+
+.title {
+  font-size: clamp(42px, 6.4vw, 92px);
+  margin-top: 18px;
+}
+
+.copy {
+  color: var(--ink-2);
+  font-size: 17px;
+  max-width: 46ch;
+}
+
+.copy p {
+  margin: 0;
+}
+
+@media (max-width: 820px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+}

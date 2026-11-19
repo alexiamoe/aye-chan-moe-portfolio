@@ -1,0 +1,455 @@
+/* Layouts specific to the CareerLift case study. Shared case styles live in components/case/case.module.css. */
+
+.wrapCenter {
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(24px, 4vw, 48px);
+}
+
+/* ---------- Tilt cards: long descriptions instead of short tags ---------- */
+
+.tilt button > span:nth-child(3) > span {
+  flex-basis: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  opacity: 1;
+  transform: none;
+  color: inherit;
+  white-space: normal;
+}
+
+.tilt button:not(.open) > span:nth-child(3) > span {
+  color: var(--ink-2);
+}
+
+/* ---------- Text ---------- */
+
+.text {
+  max-width: 920px;
+}
+
+.lede {
+  margin: 0 0 clamp(20px, 2.4vw, 28px);
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.8vw, 40px);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  max-width: 28em;
+}
+
+.body {
+  margin: 0 0 16px;
+  max-width: 62ch;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+.label {
+  margin: 56px 0 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Problem list ---------- */
+
+.problems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 760px) {
+  .problems {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.problems li {
+  position: relative;
+  padding: 18px 20px 18px 52px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink-2);
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.3s,
+    background 0.3s;
+}
+
+.problems li::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  transition: background 0.3s;
+}
+
+.problems li:hover {
+  transform: translateX(6px);
+  border-color: var(--ink);
+  background: #fff;
+}
+
+.problems li:hover::before {
+  background: var(--accent);
+}
+
+/* ---------- Research rows ---------- */
+
+.rows {
+  border-top: 1px solid var(--line-strong);
+}
+
+.row {
+  display: grid;
+  gap: 8px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1fr);
+  transition: padding 0.4s var(--ease);
+}
+
+.row:hover {
+  padding-left: 14px;
+}
+
+@media (min-width: 760px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+.insight {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.25;
+}
+
+.arrow {
+  font-family: var(--mono);
+  color: var(--accent);
+  transition: transform 0.4s var(--ease);
+}
+
+.row:hover .arrow {
+  transform: translateX(6px);
+}
+
+.response {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* ---------- Journey ---------- */
+
+.journey {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .journey {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.journeyStep {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 150px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 20px;
+  background: var(--card);
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.3s,
+    background 0.3s;
+}
+
+.journeyStep:hover {
+  transform: translateY(-6px);
+  border-color: var(--ink);
+  background: #fff;
+}
+
+.journeyNo {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.journeyLabel {
+  margin-top: auto;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Palette ---------- */
+
+.palette {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.swatch {
+  min-height: 160px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  transition: transform 0.5s var(--ease);
+}
+
+.swatch:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.swatch b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 22px;
+}
+
+.swatch span {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Chips ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 7px 14px;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.chips li:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* ---------- Bridge (overview): jobs <-> CareerLift <-> learning ---------- */
+
+.bridge {
+  display: grid;
+  gap: 14px;
+  margin: clamp(32px, 4vw, 48px) 0 clamp(36px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 760px) {
+  .bridge {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.node {
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 26px;
+  background: var(--card);
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 26px);
+  text-align: center;
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.3s;
+}
+
+.node:hover {
+  transform: translateY(-6px);
+  border-color: var(--ink);
+}
+
+.hubCore {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 22px;
+  padding: 34px 24px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(30px, 3vw, 40px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hubCore {
+    animation: pulse 3.2s var(--ease) infinite;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(226, 82, 43, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(226, 82, 43, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(226, 82, 43, 0);
+  }
+}
+
+/* ---------- Hub (solution): features orbit the platform ---------- */
+
+.hubWrap {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.spoke {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 10px 14px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.spoke:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .hubWrap {
+    position: relative;
+    display: block;
+    height: 480px;
+  }
+
+  .hubWrap .hubCore {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 240px;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+
+  .spoke {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 200px;
+    margin-left: -100px;
+    margin-top: -20px;
+    transform: rotate(calc(var(--i) * 60deg)) translateY(-190px) rotate(calc(var(--i) * -60deg));
+  }
+}
+
+/* ---------- Track (outcome): where the project stands ---------- */
+
+.track {
+  list-style: none;
+  margin: clamp(32px, 4vw, 48px) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 760px) {
+  .track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stage {
+  border-top: 3px solid var(--line-strong);
+  padding-top: 18px;
+  transition: border-color 0.4s var(--ease);
+}
+
+.stage:hover {
+  border-color: var(--ink);
+}
+
+.stage.done {
+  border-color: var(--accent);
+}
+
+.stageState {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stage.done .stageState {
+  color: var(--accent);
+}
+
+.stageName {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.2;
+}

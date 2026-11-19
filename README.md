@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aye Chan Moe — Product Portfolio
 
-## Getting Started
-
-First, run the development server:
+Next.js (App Router) + TypeScript + CSS Modules. No UI libraries.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before publishing
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit `src/content/site.ts` — email, LinkedIn and GitHub are placeholders (`TODO`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Media slots
 
-## Learn More
+Every image/video is an intentional empty slot that shows **SCREEN / COMING SOON**
+until a file exists at its path. Drop files into `public/` with these names — no code changes needed.
 
-To learn more about Next.js, take a look at the following resources:
+| Where | Path |
+|---|---|
+| ID card portrait | `/portrait.jpg` |
+| Résumé download | `/resume.pdf` |
+| Work list covers | `/projects/{pikfolio,pastaria,game-museum,itinera}/cover.png` |
+| Pikfolio desktop | `/projects/pikfolio/desktop-hero.png` |
+| Pikfolio phones | `/projects/pikfolio/{dashboard,portfolio,explore}.png` |
+| Pastaria phones | `/projects/pastaria/{menu,details,cart,checkout}.png` |
+| Game Museum handhelds | `/projects/game-museum/{controller,pixel-ui,kiosk}.png` |
+| Itinera phones | `/projects/itinera/{home,itinerary,add-activity,wallet}.png` |
+| Finding Me render | `/playground/finding-me.mp4` (+ optional `finding-me-poster.jpg`) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Phone screenshots fill the screen with `object-fit: cover` — portrait images around 9:19.5 (e.g. 1170×2532) fit best.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Key components
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `components/IDCard.tsx` — hanging lanyard card: spring/gravity physics, drag + throw, pointer tilt,
+  flip, and the IDENTITY VERIFIED → ACCESS GRANTED transition. `variant="contact"` for the contact page.
+- `components/devices/` — `PhoneMockup` (modern / retro), `BrowserMockup`, `ProjectPhone`, `DeviceShowcase`
+  (fanned phones on desktop, swipe carousel on mobile).
+- `components/MediaSlot.tsx` — image/video with the labelled placeholder fallback.
+- `components/case/` — case-study building blocks (header, flows, iteration timeline, scroll-drawn signal path).
+- `content/` — site details and project list.

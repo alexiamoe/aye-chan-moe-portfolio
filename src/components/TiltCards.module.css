@@ -131,3 +131,9 @@
     transform: none;
   }
 }
+
+/* open (dark) card: list text fully white on every page */
+.open .item {
+  color: #ffffff;
+  opacity: 1;
+}

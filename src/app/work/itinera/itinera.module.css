@@ -322,3 +322,15 @@
   color: var(--paper);
   border-color: var(--ink);
 }
+
+/* open (dark) card: list text fully white */
+.tilt button.open > span:nth-child(3) > span {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* open (dark) card: list text fully white (TiltCards sets aria-expanded="true" when open) */
+.tilt button[aria-expanded="true"] > span:nth-child(3) > span {
+  color: #ffffff;
+  opacity: 1;
+}

@@ -139,7 +139,7 @@ export default function Home() {
       {/* ================= WORK ================= */}
       <section id="work" className={s.section}>
         <div className="wrap">
-          <SectionHead code="01 / Authorized project files" title="Selected work">
+          <SectionHead align="stack" code="01 / Authorized project files" title="Selected work">
             <p>
               Products and interactive systems I&rsquo;ve designed, developed, and helped bring from idea to working
               experience.

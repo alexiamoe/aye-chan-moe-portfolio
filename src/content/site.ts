@@ -1,6 +1,6 @@
 /**
  * Single source of truth for personal details and links.
- * Replace the TODO values before publishing.
+ * Personal details and links shown across the site.
  */
 export const site = {
   name: "Aye Chan Moe",

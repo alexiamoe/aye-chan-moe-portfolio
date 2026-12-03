@@ -74,7 +74,7 @@
   top: -34px;
   width: 30px;
   height: 52px;
-  translate: -50% 0;
+  margin-left: -15px;
   z-index: 3;
   transform: translateZ(1px);
 }
@@ -86,7 +86,7 @@
   top: -7px;
   width: 14px;
   height: 14px;
-  translate: -50% 0;
+  margin-left: -7px;
   border-radius: 50%;
   border: 3px solid #b9b6af;
   box-shadow:

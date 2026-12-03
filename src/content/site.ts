@@ -20,7 +20,7 @@ export const site = {
     resume: "/resume.pdf", // drop your résumé PDF in /public
   },
 
-  workspace: ["Figma", "JavaScript", "TypeScript", "Next.js", "HTML / CSS", "Node.js"],
+  workspace: ["Figma", "JavaScript", "Python", "Kotlin", "HTML / CSS", "Supabase"],
 };
 
 export const nav = [

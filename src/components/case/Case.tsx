@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { nextProject, type ProjectLink } from "@/content/projects";
 import Reveal from "../Reveal";
 import s from "./case.module.css";
@@ -40,8 +40,8 @@ export function CaseHero({
       </Reveal>
       <Reveal delay={240}>
         <dl className={s.meta}>
-          {meta.map((m) => (
-            <div key={m.label}>
+          {meta.map((m, i) => (
+            <div key={m.label} style={{ "--m": i } as CSSProperties}>
               <dt>{m.label}</dt>
               <dd>{m.value}</dd>
             </div>

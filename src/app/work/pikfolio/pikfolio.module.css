@@ -1,0 +1,12 @@
+/* Text layout for the Pikfolio case study. */
+
+.text {
+  max-width: 920px;
+}
+
+.body {
+  margin: 0 0 16px;
+  max-width: 62ch;
+  font-size: 17px;
+  color: var(--ink-2);
+}

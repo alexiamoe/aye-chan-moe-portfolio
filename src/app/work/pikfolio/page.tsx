@@ -2,7 +2,8 @@ import { linksFor } from "@/content/projects";
 import type { Metadata } from "next";
 import MediaSlot from "@/components/MediaSlot";
 import Reveal from "@/components/Reveal";
-import { CaseHero, CaseSection, Iterations, NextFile, Prose, Stat, StatRow } from "@/components/case/Case";
+import { CaseHero, CaseSection, Iterations, NextFile, Stat, StatRow } from "@/components/case/Case";
+import pc from "./pikfolio.module.css";
 import s from "@/components/case/case.module.css";
 import BrowserMockup from "@/components/devices/BrowserMockup";
 import DeviceShowcase from "@/components/devices/DeviceShowcase";
@@ -53,12 +54,12 @@ export default function Pikfolio() {
             A camera roll stores photographs. <em>It doesn&rsquo;t tell their story.</em>
           </p>
         </Reveal>
-        <Prose>
-          <p>
+        <Reveal className={pc.text}>
+          <p className={pc.body}>
             Pikfolio was built as a photography portfolio platform where creators could organize their work into albums,
             publish portfolios, personalize their profiles, and interact with an audience.
           </p>
-        </Prose>
+        </Reveal>
       </CaseSection>
 
       <CaseSection code="Product scope" title="What we built" alt>
@@ -88,12 +89,12 @@ export default function Pikfolio() {
           <Stat value="4" label="Agile iterations" />
           <Stat value="74" label="User stories" />
         </StatRow>
-        <Prose>
-          <p>
+        <Reveal className={pc.text}>
+          <p className={pc.body}>
             The project was delivered across 4 Agile iterations and 74 user stories, allowing the product to evolve from
             a basic portfolio MVP into a larger creator ecosystem.
           </p>
-        </Prose>
+        </Reveal>
       </CaseSection>
 
       <CaseSection code="Screens" title="The creator experience" alt>

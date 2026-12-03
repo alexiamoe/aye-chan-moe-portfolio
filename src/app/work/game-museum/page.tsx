@@ -1,10 +1,11 @@
 import { linksFor } from "@/content/projects";
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
-import { CaseHero, CaseSection, NextFile, Prose } from "@/components/case/Case";
+import { CaseHero, CaseSection, NextFile } from "@/components/case/Case";
 import SignalPath from "@/components/case/SignalPath";
 import s from "@/components/case/case.module.css";
 import DeviceShowcase from "@/components/devices/DeviceShowcase";
+import c from "./gamemuseum.module.css";
 
 export const metadata: Metadata = { title: "Game Museum Kiosk — Case File 003 · Aye Chan Moe" };
 
@@ -40,11 +41,11 @@ export default function GameMuseum() {
             </li>
           </ul>
         </Reveal>
-        <Prose>
-          <p>
+        <Reveal className={c.text}>
+          <p className={c.lede}>
             Visitors needed to interact with a public gaming kiosk using something they already had — their smartphone.
           </p>
-        </Prose>
+        </Reveal>
       </CaseSection>
 
       <CaseSection code="System" title="From a tap to a retro game" alt pixel>
@@ -59,12 +60,44 @@ export default function GameMuseum() {
               { label: "Retro game", kind: "device" },
             ]}
           />
-          <Reveal className={s.prose} delay={120}>
-            <p style={{ gridColumn: "1 / -1" }}>
-              The visitor&rsquo;s phone becomes the controller. Touch input travels over a WebSocket connection to the
-              Raspberry Pi running the kiosk, which drives the retro game on screen.
+          <Reveal className={c.text} delay={120}>
+            <p className={c.lede}>
+              The visitor&rsquo;s phone becomes the controller.
+            </p>
+            <p className={c.body}>
+              Touch input travels over a WebSocket connection to the Raspberry Pi running the kiosk, which drives the
+              retro game on screen.
             </p>
           </Reveal>
+        </div>
+      </CaseSection>
+
+      <CaseSection code="Design decisions" title="Why a phone, not a controller" alt pixel>
+        <div className={c.grid}>
+          {[
+            {
+              title: "Use the phone people already carry",
+              text: "Visitors already have a touchscreen in their pocket, so the kiosk doesn't need a physical controller.",
+            },
+            {
+              title: "Nothing to install",
+              text: "The controller runs in the phone's browser, so there is no app download and no setup before playing.",
+            },
+            {
+              title: "Touch input in real time",
+              text: "A WebSocket connection carries each touch to the Raspberry Pi, so the game responds as the visitor presses.",
+            },
+            {
+              title: "One retro style on both screens",
+              text: "The phone interface and the kiosk share the pixel style, so the experience feels like one game.",
+            },
+          ].map((d, i) => (
+            <Reveal key={d.title} delay={i * 80} className={c.card}>
+              <span className={c.cardNo}>{String(i + 1).padStart(2, "0")}</span>
+              <h3 className={c.cardTitle}>{d.title}</h3>
+              <p className={c.cardText}>{d.text}</p>
+            </Reveal>
+          ))}
         </div>
       </CaseSection>
 

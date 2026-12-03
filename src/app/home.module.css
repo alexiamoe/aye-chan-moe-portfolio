@@ -82,11 +82,15 @@
 
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+  .hero {
+    overflow-x: clip;
   }
   .heroRig {
     order: -1;
-    height: 600px;
+    height: 500px;
     min-height: 0;
   }
   .heroText {

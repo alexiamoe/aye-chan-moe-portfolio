@@ -66,7 +66,7 @@ const clearance = [
   {
     code: "Clearance / 03",
     title: "Technology",
-    items: ["JavaScript", "TypeScript", "Next.js", "Node.js", "Supabase", "APIs"],
+    items: ["JavaScript", "Python", "Kotlin", "Jetpack Compose", "Supabase", "APIs"],
   },
 ];
 
@@ -257,6 +257,13 @@ export default function Home() {
                 <span>AI / Deep learning</span>
               </div>
               <h3 className={s.questTitle}>Wildlife Image Classification</h3>
+              <div className={s.questMedia}>
+                <MediaSlot
+                  src="/playground/wildlife-classification.png"
+                  alt="Wildlife image classification results"
+                  kind="Results"
+                />
+              </div>
               <div className={s.questStats}>
                 <div>
                   <b>10</b>
@@ -278,12 +285,13 @@ export default function Home() {
               </div>
               <h3 className={s.questTitle}>Finding Me</h3>
               <div className={s.questMedia}>
-                <MediaSlot
-                  src="/playground/finding-me.mp4"
-                  poster="/playground/finding-me-poster.jpg"
-                  video
-                  alt="Finding Me render preview"
-                  kind="Render"
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/U24iVzk1tVw?start=255"
+                  title="Finding Me render preview"
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  style={{ width: "100%", aspectRatio: "16 / 9", border: 0, borderRadius: 12, display: "block" }}
                 />
               </div>
               <div className={s.questStats}>

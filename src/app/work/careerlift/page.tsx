@@ -428,7 +428,7 @@ export default function CareerLift() {
         <Reveal className={c.text}>
           <p className={c.lede}>
             The final deliverable is a high-fidelity mobile application concept designed in Figma. It centralizes job and
-            course discovery around each user's preferences.
+            course discovery around each user&rsquo;s preferences.
           </p>
           <p className={c.body}>
             CareerLift is a research-informed design concept. It has not been launched, and no usability testing has been
